@@ -1,4 +1,4 @@
-import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SliderComponent } from './slider.component';
 
@@ -6,14 +6,19 @@ describe('SliderComponent', () => {
   let component: SliderComponent;
   let fixture: ComponentFixture<SliderComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    vi.stubGlobal('ResizeObserver', class {
+      observe(): void { }
+      unobserve(): void { }
+      disconnect(): void { }
+    });
+    await TestBed.configureTestingModule({
       imports: [
         SliderComponent,
       ]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(SliderComponent);
@@ -24,6 +29,10 @@ describe('SliderComponent', () => {
     };
     component.value = 5;
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('should create', () => {
@@ -58,7 +67,7 @@ describe('SliderComponent', () => {
     // handlers and setTimeouts, so it must schedule change detection to avoid
     // ExpressionChangedAfterItHasBeenCheckedError (NG0100).
     const changeDetectorRef: { markForCheck: () => void } = (component as any).changeDetectionRef;
-    const markForCheck: jasmine.Spy = spyOn(changeDetectorRef, 'markForCheck');
+    const markForCheck = vi.spyOn(changeDetectorRef, 'markForCheck');
 
     component.sliderElementAnimateClass = !component.sliderElementAnimateClass;
 
@@ -67,7 +76,7 @@ describe('SliderComponent', () => {
 
   it('should not mark for check when the animate host binding is set to the same value', () => {
     const changeDetectorRef: { markForCheck: () => void } = (component as any).changeDetectionRef;
-    const markForCheck: jasmine.Spy = spyOn(changeDetectorRef, 'markForCheck');
+    const markForCheck = vi.spyOn(changeDetectorRef, 'markForCheck');
 
     component.sliderElementAnimateClass = component.sliderElementAnimateClass;
 

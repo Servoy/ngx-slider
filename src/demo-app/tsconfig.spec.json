@@ -3,13 +3,10 @@
   "compilerOptions": {
     "outDir": "../../out-tsc/spec",
     "types": [
-      "jasmine",
+      "vitest/globals",
       "node"
     ]
   },
-  "files": [
-    "test.ts"
-  ],
   "include": [
     "../ngx-slider/**/*.spec.ts",
     "../ngx-slider/**/*.d.ts"

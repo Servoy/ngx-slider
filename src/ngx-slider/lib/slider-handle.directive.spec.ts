@@ -1,5 +1,5 @@
 import { Component, DebugElement, ViewChild } from '@angular/core';
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
 import { SliderHandleDirective } from './slider-handle.directive';
@@ -19,12 +19,12 @@ describe('SliderHandleDirective', () => {
   let directive: SliderHandleDirective;
   let handleDebugElement: DebugElement;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [TestHostComponent]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TestHostComponent);
@@ -52,7 +52,7 @@ describe('SliderHandleDirective', () => {
 
   it('should mark for check when the active state changes', () => {
     const changeDetectorRef: { markForCheck: () => void } = (directive as any).changeDetectionRef;
-    const markForCheck: jasmine.Spy = spyOn(changeDetectorRef, 'markForCheck');
+    const markForCheck = vi.spyOn(changeDetectorRef, 'markForCheck');
 
     directive.active = true;
 
@@ -61,7 +61,7 @@ describe('SliderHandleDirective', () => {
 
   it('should not mark for check when the active state is unchanged', () => {
     const changeDetectorRef: { markForCheck: () => void } = (directive as any).changeDetectionRef;
-    const markForCheck: jasmine.Spy = spyOn(changeDetectorRef, 'markForCheck');
+    const markForCheck = vi.spyOn(changeDetectorRef, 'markForCheck');
 
     directive.active = false;
 

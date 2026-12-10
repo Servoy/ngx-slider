@@ -72,31 +72,12 @@
           }
         },
         "test": {
-          "builder": "@angular/build:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "main": "src/demo-app/test.ts",
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
+            "buildTarget": "ngx-slider-demo-app:build",
             "tsConfig": "src/demo-app/tsconfig.spec.json",
-            "karmaConfig": "src/demo-app/karma.conf.js",
             "include": [
-              "../ngx-slider/**/**.spec.ts",
-              "../ngx-slider/**/**.d.ts"
-            ],
-            "styles": [
-              "src/demo-app/styles.scss"
-            ],
-            "scripts": [],
-            "assets": [
-              "src/demo-app/favicon.ico",
-              "src/demo-app/assets",
-              {
-                "glob": "**/*",
-                "input": "docs/",
-                "output": "api-docs/"
-              }
+              "../ngx-slider/**/*.spec.ts"
             ]
           }
         },

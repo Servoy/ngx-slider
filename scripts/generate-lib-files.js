@@ -29,11 +29,12 @@ function generatePackageJson() {
     libConfig.dependencies[dependency] = mainConfig.dependencies[dependency];
   }
   libConfig.peerDependencies = {};
+/**
   for (let dependency of libTemplateConfig.dependenciesToCopyAsPeerDependenciesFromMainPackageJson) {
     libConfig.peerDependencies[dependency] =
       mainConfig.dependencies[dependency];
   }
-
+*/
   libConfig = Object.assign({}, libConfig, libTemplateConfig, libConfig);
   delete libConfig.keysToCopyFromMainPackageJson;
   delete libConfig.dependenciesToCopyFromMainPackageJson;
